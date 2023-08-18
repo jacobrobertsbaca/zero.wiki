@@ -75,7 +75,9 @@ Start      | End  | Amount
 8/17       | 9/16 | $200
 **Amount** |      | **$400**
 
-> 🌠 In the future, we can consider adding more flexibility over budget periods. Perhaps we can add additional types, such as daily and yearly expenses, or categories with fluctuating spending (e.g., select nominal amount on a week by week basis).
+> 🌠 In the future, we can consider adding more flexibility over budget periods. Perhaps we can add additional types, such as daily and yearly expenses, or categories with fluctuating spending (e.g., select nominal amount on a week by week basis).-
+
+> ❓ Should we have an option to specify what happens to the first and last periods? Right now the first period is truncated with the nominal value kept, and the last period is omitted if it is truncated. Perhaps you can specify via drop down to keep, omit, or prorate these truncated periods. 
 
 ## Rollovers
 
