@@ -21,7 +21,11 @@ Every category has a dollar amount indicating the total amount to be contributed
 
 ## Periods
 
-Category amounts can be specified according to a recurrence, defining regularly occurring expense periods over which the category is to be tracked. As an example, consider a budget which runs from August 1st, 2023 to October 1st, 2023.
+Every category defines a set of budget **periods**. Category amounts can be specified as recurring, defining regularly occurring expense periods over which the category is to be tracked. A monthly expense, for instance, will show how much has been spent in the current month, allowing more granular control over the budget.
+
+Every period has a **nominal** amount, i.e. the amount that is planned to be contributed during that period. Each also has an **actual** amount, which is the amount that has actually been contributed during that period.
+
+Consider a budget which runs from August 1st, 2023 to October 1st, 2023.
 
 ### No Recurrence
 
@@ -70,3 +74,24 @@ Start      | End  | Amount
 8/1        | 8/16 | $200
 8/17       | 9/16 | $200
 **Amount** |      | **$400**
+
+> 🌠 In the future, we can consider adding more flexibility over budget periods. Perhaps we can add additional types, such as daily and yearly expenses, or categories with fluctuating spending (e.g., select nominal amount on a week by week basis).
+
+## Rollovers
+
+Money unspent in prior periods can be rolled over to future periods. This is known as rolling over **surpluses**. Similarly, overspending in a past period can roll over to future periods to reduce spending. This is known as rolling over **deficits**. You can choose whether to roll over surpluses, deficits, or both on a per-category basis.
+
+To roll over surpluses, we sum up the difference in nominal and actual amounts for every **past** period (i.e. every period up to, but not including, the current one). Then, (and depending upon the settings for the category), we redistribute this sum in proportion to the nominal amounts of all present and future periods. 
+
+For instance, consider the following periods 
+
+Start      | End  | Nominal | Actual | Nominal Adjusted
+-----------|------|---------|--------|-----------------
+8/1        | 8/3  | $200    | $250   | -
+8/4        | 8/10 | $200    | $230   | -
+8/11 **(current)**      | 8/17 | $200    | $20 | $160
+8/18       | 8/24 | $200    | $0     | $160
+
+The sum of nominal minus actual for the past periods is $-80. The present and future periods both have nominal values of $200, so we distribute this amount evenly to both of them, subtracting $40 from each to get the adjusted nominal amount. 
+
+> ❓ Should we roll over surpluses/deficits from future periods? For instance, if a transaction causes incurs a deficit in a future period, should that deficit be rolled over so we spend less? If so, which periods do we roll over to? How do we ensure that the adjusted nominal amount does not vary as transactions are added to the current period? 
