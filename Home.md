@@ -5,5 +5,5 @@ Welcome to the zero wiki! This is where design notes will go as the app is being
 ## Design
 
 - Budgets
-  - [Categories](../Categories)
+  - [Categories](Categories)
 - Transactions
