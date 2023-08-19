@@ -24,28 +24,32 @@ Each category has a **nominal** and an **actual** amount. The nominal amount is 
 
 Every category defines a set of budget **periods**. Category amounts can be specified as recurring, defining regularly occurring expense periods over which the category is to be tracked. A monthly expense, for instance, will show how much has been spent in the current month, allowing more granular control over the budget.
 
+Every period has a start and end date (inclusive). Periods cannot overlap one another, and the span of all periods must cover the entire duration of the budget.
+
 Similar to categories, each period has a **nominal** amount, i.e. the amount that is planned to be contributed during that period. Each also has an **actual** amount, which is the amount that has actually been contributed during that period.
+
+### Recurrence Types
 
 Consider a budget which runs from August 1st, 2023 to October 1st, 2023.
 
-### No Recurrence
+#### No Recurrence
 
 > "Spend $200 over the course of the budget"
 
 This is the default way of specifying an amount.
 
-Start      | End  | Amount
+Start      | End  | Nominal Amount
 -----------|------|-------
 8/1        | 10/1 | $200
 **Amount** |      | **$200**
 
-### Weekly
+#### Weekly
 
 > "Spend $200 every Thursday"
 
 Allows you to specify a recurring weekly amount for an expense.
 
-Start      | End  | Amount
+Start      | End  | Nominal Amount
 -----------|------|-------
 8/1<sup>[[1]](#weekly1)</sup>    | 8/3  | $200
 8/4        | 8/10 | $200
@@ -55,14 +59,15 @@ Start      | End  | Amount
 9/1        | 9/7  | $200
 9/8        | 9/14 | $200
 9/15       | 9/21 | $200
-9/22<sup>[[2]](#weekly2)</sup>       | 9/28 | $200
+9/22       | 9/28 | $200
+9/29<sup>[[2]](#weekly2)</sup>       | 10/1 |  $0
 **Amount** |      | **$1800**
 
-<sup><a name="weekly1">[1]</a></sup> Notice that the first period is truncated to the beginning of the budget. Category periods cannot extend beyond the budget.
+<sup><a name="weekly1">[1]</a></sup> Notice that the first and last periods are truncated to the beginning and end of the budget. Category periods cannot extend beyond the budget.
 
-<sup><a name="weekly2">[2]</a></sup> Notice that there are three days remaining in the budget (9/29-10/1) for which there is no period. This is because the following Thursday (10/5) lies outside of the budget. 
+<sup><a name="weekly2">[2]</a></sup> Notice that the final period has a nominal amount of $0. This is because the following Thursday (10/5), which would have been a part of this period, lies outside of the budget. See [Truncated Periods](#truncated-periods) below for how this behaviour can be configured.
 
-### Monthly
+#### Monthly
 
 > "Spend $200 on the 16th of every month"
 
@@ -70,15 +75,43 @@ Allows you to specify a recurring monthly amount for an expense.
 
 Every period runs through the specified day of the month. If the specified day does not exist in the current month, uses the first available day that is closest to the specified one. For instance, if the 31st is specified, September 30th would be used.
 
-Start      | End  | Amount
+Start      | End  | Nominal Amount
 -----------|------|-------
 8/1        | 8/16 | $200
 8/17       | 9/16 | $200
 **Amount** |      | **$400**
 
-> 🌠 In the future, we can consider adding more flexibility over budget periods. Perhaps we can add additional types, such as daily and yearly expenses, or categories with fluctuating spending (e.g., select nominal amount on a week by week basis).-
+> 🌠 In the future, we can consider adding more flexibility over budget periods. Perhaps we can add additional types, such as daily and yearly expenses, or categories with fluctuating spending (e.g., select nominal amount on a week by week basis).
 
-> ❓ Should we have an option to specify what happens to the first and last periods? Right now the first period is truncated with the nominal value kept, and the last period is omitted if it is truncated. Perhaps you can specify via drop down to keep, omit, or prorate these truncated periods. 
+### Truncated Periods
+
+It is somewhat unclear what nominal amount to assign to truncated budget periods. For instance, consider the weekly recurrence in the previous section. If this category represents an expense that is *due* each Thursday (e.g. I have a recurring subscription due every week on Thursday), then it makes sense that we omit payment for the final period since the last Thursday lies outside of the budget. On the other hand, if this category represents a weekly spending goal (e.g. I want to spend $200 each week on groceries), it would make more sense to prorate this period's nominal value according to the number of days actually in this period. 
+
+To handle such situations, truncated periods can be further specified with three options.
+
+#### Omit
+
+This option omits the nominal amount. In the weekly budget above, the final period would be:
+
+Start      | End  | Nominal Amount
+-----------|------|-------
+9/29       | 10/1 |  $0
+
+#### Split
+
+This option prorates the nominal amount according to the number of days in the truncated period divided by the number of days that would be in the period if it hadn't been truncated. In the weekly budget above, the final period would be:
+
+Start      | End  | Nominal Amount
+-----------|------|-------
+9/29       | 10/1 |  $85.71 = (3/7) × $200
+
+#### Keep
+
+This options keeps the nominal amount unchanged. In the weekly budget above, the final period would be:
+
+Start      | End  | Nominal Amount
+-----------|------|-------
+9/29       | 10/1 |  $200
 
 ## Rollovers
 
