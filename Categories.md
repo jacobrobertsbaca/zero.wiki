@@ -18,11 +18,13 @@ A category is of one of four types: income, investment, expense, or savings. Inc
 
 Every category has a dollar amount indicating the total amount to be contributed to it over the course of the budget. This amount can be specified in multiple ways.
 
+Each category has a **nominal** and an **actual** amount. The nominal amount is what you plan on contributing toward it over the course of the entire budget, whereas the actual amount is how much has actually been contributed to it.
+
 ## Periods
 
 Every category defines a set of budget **periods**. Category amounts can be specified as recurring, defining regularly occurring expense periods over which the category is to be tracked. A monthly expense, for instance, will show how much has been spent in the current month, allowing more granular control over the budget.
 
-Every period has a **nominal** amount, i.e. the amount that is planned to be contributed during that period. Each also has an **actual** amount, which is the amount that has actually been contributed during that period.
+Similar to categories, each period has a **nominal** amount, i.e. the amount that is planned to be contributed during that period. Each also has an **actual** amount, which is the amount that has actually been contributed during that period.
 
 Consider a budget which runs from August 1st, 2023 to October 1st, 2023.
 
