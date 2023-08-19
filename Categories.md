@@ -77,6 +77,7 @@ Start      | End  | Nominal Amount
 -----------|------|-------
 8/1        | 8/16 | $200
 8/17       | 9/16 | $200
+9/17       | 10/1 | $0
 **Amount** |      | **$400**
 
 > 🌠 In the future, we can consider adding more flexibility over budget periods. Perhaps we can add additional types, such as daily and yearly expenses, or categories with fluctuating spending (e.g., select nominal amount on a week by week basis).
