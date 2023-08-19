@@ -18,7 +18,7 @@ A category is of one of four types: income, investment, expense, or savings. Inc
 
 Every category has a dollar amount indicating the total amount to be contributed to it over the course of the budget. This amount can be specified in multiple ways.
 
-Each category has a **nominal** and an **actual** amount. The nominal amount is what you plan on contributing toward it over the course of the entire budget, whereas the actual amount is how much has actually been contributed to it.
+Each category has a **nominal** and an **actual** amount. The nominal amount is what you plan on contributing toward it over the course of the entire budget, whereas the actual amount is how much has actually been contributed to it. The nominal amount is configured for the category and does not depend on what transactions have been made, while the actual amount is the sum of all transactions made toward this category.
 
 ## Periods
 
