@@ -7,7 +7,6 @@ Every budget is comprised of categories. A category represents a single goal to 
 Every category has
 
 - A unique name
-- An optional description
 - A type
 - An amount
 
