@@ -128,6 +128,6 @@ Start      | End  | Nominal | Actual | Nominal Adjusted
 8/11 **(current)**      | 8/17 | $200    | $20 | $160
 8/18       | 8/24 | $200    | $0     | $160
 
-The sum of nominal minus actual for the past periods is $-80. The present and future periods both have nominal values of $200, so we distribute this amount evenly to both of them, subtracting $40 from each to get the adjusted nominal amount. 
+The sum of nominal minus actual for the past periods is -$80. The present and future periods both have nominal values of $200, so we distribute this amount evenly to both of them, subtracting $40 from each to get the adjusted nominal amount. 
 
-> ❓ Should we roll over surpluses/deficits from future periods? For instance, if a transaction causes incurs a deficit in a future period, should that deficit be rolled over so we spend less? If so, which periods do we roll over to? How do we ensure that the adjusted nominal amount does not vary as transactions are added to the current period? 
+> ❓ Should we roll over surpluses/deficits from future periods? For instance, if a transaction incurs a deficit in a future period, should that deficit be rolled over so we spend less? If so, which periods do we roll over to? How do we ensure that the adjusted nominal amount does not vary as transactions are added to the current period? 
