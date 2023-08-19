@@ -1,6 +1,6 @@
 # Categories
 
-Every budget is comprised of categories. A category represents a single goal to be achieved over the course of the budget ("invest $1000", "spend $200 on food", etc.).
+Every [budget](Budgets) is comprised of categories. A category represents a single goal to be achieved over the course of the budget ("invest $1000", "spend $200 on food", etc.).
 
 ## Details
 
