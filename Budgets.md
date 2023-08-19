@@ -1,5 +1,3 @@
-# Budgets
-
 Budgets are the heart of zero. Budgets allow you to organize your income, expenses, and financial goals for a given period into a cohesive plan.
 
 ## Details
