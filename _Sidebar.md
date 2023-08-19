@@ -1,0 +1,3 @@
+- [Home](Home)
+- [Budgets](Budgets)
+  - [Categories](Categories)
