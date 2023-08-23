@@ -1,6 +1,11 @@
-- [Home](Home)
+# [Home](Home)
+
+## Design
+
 - [Budgets](Budgets)
   - [Categories](Categories)
 - [Transactions](Transactions)
-- [Implementation](Implementation)
-  - [Currencies](Currencies)
+
+## Implementation
+
+- [Currencies](Currencies)
